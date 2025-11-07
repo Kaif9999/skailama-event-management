@@ -37,7 +37,7 @@ export const useStore = create<Store>((set) => ({
   profiles: [],
   events: [],
   selectedProfile: null,
-  setProfiles: (profiles) => set({ profiles: profiles || [] }),
-  setEvents: (events) => set({ events: events || [] }),
+  setProfiles: (profiles) => set({ profiles }),
+  setEvents: (events) => set({ events }),
   setSelectedProfile: (profile) => set({ selectedProfile: profile })
 }));
