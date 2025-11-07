@@ -8,6 +8,7 @@ const EventLogSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   },
+  
   timezone: String,
   updatedBy: String
 }, { _id: false });
