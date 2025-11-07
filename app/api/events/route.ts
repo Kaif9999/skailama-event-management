@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
+import Profile from '@/lib/models/Profile';
 import Event from '@/lib/models/Event';
 
 export async function GET(request: NextRequest) {
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
     const profileId = searchParams.get('profileId');
 
     let query = {};
-    if (profileId) {
+    if(profileId) {
       query = { 
         $or: [
           { profiles: profileId },
@@ -32,7 +33,7 @@ export async function GET(request: NextRequest) {
     );
       
     return NextResponse.json(populated);
-  } catch (err) {
+  } catch(err) {
     console.log('get events error:', err);
     return NextResponse.json({ error: 'Failed to fetch events' }, { status: 500 });
   }
@@ -44,7 +45,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { profiles, timezone, startDateTime, endDateTime, createdBy } = body;
 
-    if (!profiles?.length || !startDateTime || !endDateTime || !createdBy) {
+    if(!profiles?.length || !startDateTime || !endDateTime || !createdBy) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
       .populate('createdBy');
     
     return NextResponse.json(created, { status: 201 });
-  } catch (err) {
+  } catch(err) {
     console.log('create event failed:', err);
     return NextResponse.json({ error: 'Failed to create event' }, { status: 500 });
   }

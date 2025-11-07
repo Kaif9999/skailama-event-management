@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import Profile from './Profile';
 
 const EventLogSchema = new mongoose.Schema({
   field: String,
@@ -8,7 +9,6 @@ const EventLogSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   },
-  
   timezone: String,
   updatedBy: String
 }, { _id: false });
@@ -42,11 +42,12 @@ const EventSchema = new mongoose.Schema({
 });
 
 EventSchema.pre('save', function(next) {
-  if (this.endDateTime <= this.startDateTime) {
+  if(this.endDateTime <= this.startDateTime) {
     next(new Error('End date must be after start date'));
   } else {
     next();
   }
 });
 
-export default mongoose.models.Event || mongoose.model('Event', EventSchema);
+const Event = mongoose.models.Event || mongoose.model('Event', EventSchema);
+export default Event;

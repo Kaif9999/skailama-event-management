@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
+import Profile from '@/lib/models/Profile';
 import Event from '@/lib/models/Event';
 
 export async function PUT(
